@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symptom Saathi · Doctor queue</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="doctor">
+    <header>
+      <h1>🩺 Doctor queue</h1>
+      <div class="toolbar">
+        <label><input type="checkbox" id="showSeen"> Show seen</label>
+        <button id="seed">Load demo patients</button>
+        <span class="status" id="status"></span>
+      </div>
+    </header>
+    <div class="counts" id="counts"></div>
+    <div class="cards" id="cards"><div class="empty">Loading…</div></div>
+    <p class="disclaimer">Not a diagnosis. For doctor review only. Summaries come from speech recognition and may
+      contain errors: answers with low recognition confidence are underlined. Records are deleted after 24 hours.</p>
+  </main>
+  <script src="/static/doctor.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+services:
+  symptom-saathi:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Leave empty to run offline with rule-based extraction (no keys needed).
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - DEMO_SEED=${DEMO_SEED:-1}
+      - DB_PATH=/data/saathi.db
+      - WHISPER_MODEL=${WHISPER_MODEL:-small}
+      - STT_ENGINES=${STT_ENGINES-indic,whisper}
+      - WHISPER_CACHE=/models
+    volumes:
+      - saathi-data:/data
+      - saathi-models:/models   # Whisper model, downloaded once on first start
+volumes:
+  saathi-data:
+  saathi-models:

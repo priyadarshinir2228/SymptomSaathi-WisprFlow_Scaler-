@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+data/
+.pytest_cache/
+.venv/
+models/
+# field-test voice recordings of real people: never commit
+recordings/
+docs/submission-draft.md

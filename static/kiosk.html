@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symptom Saathi · Kiosk</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="kiosk">
+    <header>
+      <span class="brand">Symptom Saathi</span>
+      <span class="token" id="engine" title="Speech recognition in use"></span>
+    </header>
+
+    <section class="stage" id="startStage">
+      <div class="picture">👋</div>
+      <div class="subtitle">வணக்கம் · Welcome · नमस्ते</div>
+      <button class="mic start" id="start" aria-label="Start">🎤</button>
+      <div class="hint">பொத்தானை அழுத்துங்கள் · Press the button</div>
+      <div class="langs small" aria-label="Staff: choose the language instead of detecting it">
+        <span>Staff:</span>
+        <button data-lang="ta">தமிழ்</button>
+        <button data-lang="en">English</button>
+        <button data-lang="hi">हिंदी</button>
+      </div>
+    </section>
+
+    <section class="stage" id="talkStage" hidden>
+      <div class="picture" id="picture">🎙️</div>
+      <div class="subtitle" id="subtitle"></div>
+      <button class="mic" id="mic" disabled aria-label="Press and speak">🎤</button>
+      <div class="hint" id="hint"></div>
+      <div class="typebox" id="typebox">
+        <input id="typed" autocomplete="off" placeholder="Type the answer (testing only)">
+        <button id="typedSend">Send</button>
+      </div>
+      <button class="typetoggle" id="typeToggle">Can't use the microphone? Type instead</button>
+    </section>
+
+    <section class="stage" id="doneStage" hidden>
+      <div class="picture" id="donePicture">✅</div>
+      <div class="subtitle" id="doneText"></div>
+      <div class="done-token" id="doneToken"></div>
+      <button class="restart" id="restart">Next patient</button>
+    </section>
+
+    <p class="disclaimer">Not a diagnosis. For doctor review only. · நோயறிதல் அல்ல, மருத்துவர் பார்வைக்கு மட்டும்.</p>
+  </main>
+  <script src="/static/kiosk.js"></script>
+</body>
+</html>

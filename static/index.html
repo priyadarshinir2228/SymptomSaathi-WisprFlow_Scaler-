@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symptom Saathi</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="landing">
+    <h1>Symptom Saathi</h1>
+    <p class="lead">Voice-first symptom intake for Primary Health Centre waiting rooms. Patients speak in Tamil,
+      English or Hindi; the doctor gets a one-screen summary with warning signs, sorted by urgency.</p>
+    <div class="tiles">
+      <a class="tile" href="/kiosk">
+        <h2>🎙️ Patient kiosk</h2>
+        <p>Open on a tablet in the waiting area. One button, spoken questions, no reading or typing.</p>
+      </a>
+      <a class="tile" href="/doctor">
+        <h2>🩺 Doctor queue</h2>
+        <p>Open on the doctor's laptop. Red, then amber, then green, then arrival time.</p>
+      </a>
+    </div>
+    <p class="status" id="status">Checking AI extraction…</p>
+    <p class="disclaimer">Not a diagnosis. For doctor review only. Prototype built for the India Runs on Voice hackathon.
+      Use Chrome or Edge for speech recognition.</p>
+  </main>
+  <script>
+    fetch('/api/status').then(r => r.json()).then(s => {
+      document.getElementById('status').textContent = 'AI extraction: ' + s.ai_extraction +
+        (s.model ? ' (' + s.model + ')' : '') + '. Red-flag rules always run offline.';
+    });
+  </script>
+</body>
+</html>

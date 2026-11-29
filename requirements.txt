@@ -1,0 +1,10 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic>=2.7
+anthropic>=0.70
+# server-side speech-to-text (optional at runtime: without it the kiosk uses the browser's recognition)
+faster-whisper==1.2.1
+av>=14
+numpy>=1.26
+pytest==8.3.4
+httpx==0.28.1
