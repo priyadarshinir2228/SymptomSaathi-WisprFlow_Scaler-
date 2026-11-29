@@ -161,7 +161,7 @@ the files. Recordings go in `recordings/`, which is git-ignored.
 docker compose run --rm symptom-saathi python -m pytest -q
 ```
 
-49 tests cover the same complaint in four language forms, negation, yes/no and gender answers in Tamil/Tanglish/
+53 tests cover the same complaint in four language forms, negation, yes/no and gender answers in Tamil/Tanglish/
 Hindi, spoken ages, read-back corrections, every red-flag rule, follow-up selection, the intake schema, how AI output is merged with the
 rules, a full session through the API, audio decoding, and (when the model is downloaded) a
 real Whisper transcription that detects English even when the session hint says Tamil.

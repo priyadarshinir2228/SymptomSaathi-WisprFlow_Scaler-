@@ -106,6 +106,8 @@ TENS_WORDS = {
     "ezhuvathu": 70, "ezhubathu": 70, "ezhuvathi": 70, "embathu": 80, "enbathu": 80, "embathi": 80,
     "thonnooru": 90, "thonnuru": 90,
     "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
+    "bees": 20, "tees": 30, "chalis": 40, "chaalis": 40, "pachas": 50, "pachaas": 50, "saath": 60,
+    "sattar": 70, "assi": 80, "nabbe": 90,
     "बीस": 20, "तीस": 30, "चालीस": 40, "पचास": 50, "साठ": 60, "सत्तर": 70, "अस्सी": 80, "नब्बे": 90,
 }
 

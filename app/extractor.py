@@ -227,9 +227,13 @@ def parse_name_age(text: str) -> tuple[str, int | None]:
     if age is not None and not 0 < age < 120:
         age = None
     stop = ["வயசு", "வயது", "vayasu", "vayadhu", "years old", "years", "year", "age", "saal", "साल", "वर्ष",
-            "என் பெயர்", "என் பேரு", "en peru", "en peyar", "my name is", "name", "मेरा नाम", "है", "நான்", "i am"]
-    for w in stop:
-        t = re.sub(re.escape(w), " ", t, flags=re.IGNORECASE)
+            "என் பெயர்", "என் பேரு", "en peru", "en peyar", "my name is", "name", "मेरा नाम", "है", "நான்", "i am",
+            "mera naam", "naam", "hai", "hoon", "meri umar", "umar"]
+    for w in sorted(stop, key=len, reverse=True):
+        pattern = re.escape(w)
+        if LATIN.search(w):
+            pattern = rf"(?<![a-z]){pattern}(?![a-z])"  # whole words only: "Haider" keeps its "hai"
+        t = re.sub(pattern, " ", t, flags=re.IGNORECASE)
     words = re.sub(r"[\s,.]+", " ", t).strip(" ,.").split()
     # A name is a few words; a long reply means the patient said something else (the read-back will catch it).
     name = " ".join(words[:MAX_NAME_WORDS])

@@ -20,6 +20,10 @@ client = TestClient(main.app)
     ("my name is Lakshmi, sixty two years", ("Lakshmi", 62)),
     ("Selvi aruvathu vayasu", ("Selvi", 60)),
     ("Ravi age 250", ("Ravi", None)),  # misheard, not an age
+    ("Mera naam Ravi hai, chalis saal", ("Ravi", 40)),
+    ("मेरा नाम रवि है, चालीस साल", ("रवि", 40)),
+    ("Haider, 35", ("Haider", 35)),  # filler words are removed as whole words only
+    ("Selvi, naapathi ettu vayasu", ("Selvi", 48)),
 ])
 def test_name_and_spoken_age(text, expected):
     assert parse_name_age(text) == expected
